@@ -1,0 +1,4 @@
+*.recover
+*.log
+wb-xlate-*
+.DS_Store
