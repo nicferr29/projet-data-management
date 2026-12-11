@@ -1,0 +1,768 @@
+#! <?xml version="1.0" encoding="UTF-8" ?>
+#! <WORKSPACE
+#    Command line to run this workspace:
+#        /Library/FME/2026.3/fme /Users/mathieufroger/Downloads/dossier_etudiant/sqlite32none.fmw
+#          --SourceDataset_SQLITE3 "$(FME_MF_DIR)sources/velos_brut.db"
+#          --FME_LAUNCH_VIEWER_APP "YES"
+#    
+#!   A0_PREVIEW_IMAGE="data:image/png;base64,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"
+#!   AI_CONTEXT_ENABLED="Yes"
+#!   ARCGIS_COMPATIBILITY="ARCGIS_AUTO"
+#!   ATTR_TYPE_ENCODING="SDF"
+#!   BEGIN_PYTHON=""
+#!   BEGIN_TCL=""
+#!   CATEGORY=""
+#!   DESCRIPTION=""
+#!   DESTINATION="NONE"
+#!   DESTINATION_ROUTING_FILE=""
+#!   DOC_EXTENTS="734.785 701.009"
+#!   DOC_TOP_LEFT="-491.783 -813.008"
+#!   ENABLE_DATA_CACHING="Yes"
+#!   ENABLE_FEATURE_COUNTING="Yes"
+#!   ENABLE_PERFORMANCE_PROFILING="No"
+#!   END_PYTHON=""
+#!   END_TCL=""
+#!   EXPLICIT_BOOKMARK_ORDER="false"
+#!   FME_BUILD_NUM="26589"
+#!   FME_BULK_MODE_THRESHOLD="2000"
+#!   FME_DOCUMENT_GUID="a644b659-0096-4262-873c-2303ea60dfa1"
+#!   FME_DOCUMENT_PRIORGUID=""
+#!   FME_GEOMETRY_HANDLING="Enhanced"
+#!   FME_IMPLICIT_CSMAP_REPROJECTION_MODE="Auto"
+#!   FME_NAMES_ENCODING="UTF-8"
+#!   FME_REPROJECTION_ENGINE="FME"
+#!   FME_SERVER_SERVICES=""
+#!   FME_STROKE_MAX_DEVIATION="0"
+#!   HISTORY=""
+#!   IGNORE_READER_FAILURE="No"
+#!   INCOMPLETE_CACHE_HANDLING="Stale"
+#!   LAST_SAVE_BUILD="FME(R) 2026.3.0.0 (20260901 - Build 26589 - macosx-aarch64)"
+#!   LAST_SAVE_DATE="2026-12-11T13:50:31"
+#!   LOG_FILE=""
+#!   LOG_MAX_RECORDED_FEATURES="200"
+#!   MARKDOWN_DESCRIPTION=""
+#!   MARKDOWN_USAGE=""
+#!   MAX_LOG_FEATURES="200"
+#!   MULTI_WRITER_DATASET_ORDER="BY_ID"
+#!   PASSWORD=""
+#!   PROMPT_FOR_PARAMS="Yes"
+#!   PYTHON_COMPATIBILITY="314"
+#!   PYTHON_SCRIPTS_ENABLED="Yes"
+#!   REDIRECT_TERMINATORS="NONE"
+#!   SAVE_ON_PROMPT_AND_RUN="Yes"
+#!   SHOW_ANNOTATIONS="true"
+#!   SHOW_INFO_NODES="true"
+#!   SOURCE="NONE"
+#!   SOURCE_ROUTING_FILE=""
+#!   STOP_AT_BREAKPOINTS="No"
+#!   TERMINATE_REJECTED="YES"
+#!   TITLE=""
+#!   USAGE=""
+#!   USE_MARKDOWN=""
+#!   VIEW_POSITION="-885.009 258.003"
+#!   WARN_INVALID_XFORM_PARAM="Yes"
+#!   WORKSPACE_VERSION="1"
+#!   ZOOM_SCALE="100"
+#! >
+#! <DATASETS>
+#! <DATASET
+#!   IS_SOURCE="true"
+#!   ROLE="READER"
+#!   FORMAT="SQLITE3"
+#!   DATASET="$(SourceDataset_SQLITE3)"
+#!   KEYWORD="SQLITE3_1"
+#!   MULTI_GEOM_ALLOWED="false"
+#!   ATTR_MAX_LENGTH="0"
+#!   ATTR_CASE="ANY"
+#!   FEATURE_TYPE_CASE=""
+#!   FEATURE_TYPE_LENGTH="0"
+#!   FEATURE_TYPE_INVALID_CHARS=""
+#!   ALLOWED_FEAT_TYPES=""
+#!   WRITE_DEFS="true"
+#!   DEFLINE_TEMPLATE="sqlite3_sql_statement &quot;&quot; sqlite3_where_clause &quot;&quot;"
+#!   DEFLINE_ATTRS="true"
+#!   EXPOSABLE_ATTRS="db_type varchar(254) fme_basename varchar(50) fme_color varchar(50) fme_dataset varchar(50) fme_feature_type varchar(50) fme_fill_color varchar(50) fme_geometry varchar(50) fme_primary_axis double fme_rotation double fme_secondary_axis double fme_start_angle double fme_sweep_angle double fme_text_size double fme_text_string varchar(50) fme_type varchar(50) multi_reader_full_id integer multi_reader_id integer multi_reader_keyword varchar(50) multi_reader_type varchar(50)"
+#!   DEFLINE_PARMS="&quot;GUI OPTIONAL NAMEDGROUP sqlite3_reader_table_group sqlite3_where_clause Table&quot; &quot;&quot; &quot;GUI OPTIONAL TEXT sqlite3_where_clause WHERE Clause&quot; &quot;&quot; "
+#!   ATTR_INDEX_TYPES="Indexed Unique"
+#!   ATTR_NAME_INVALID_CHARS=""
+#!   SUPPORTS_FEATURE_TYPE_FANOUT="true"
+#!   ENABLED="true"
+#!   DYNAMIC_FEATURE_TYPES_LIST_ON_MERGE="true"
+#!   DATASET_TYPE="FILE"
+#!   FTTR_TYPE="LISTBOX_ENCODED"
+#!   GENERATE_FME_BUILD_NUM="26589"
+#!   COORDSYS=""
+#!   FEATURE_TYPES=""
+#!   MAX_FEATURES=""
+#!   MAX_FEATURES_PER_FEATURE_TYPE=""
+#!   MIN_FEATURES=""
+#!   START_FEATURE=""
+#! >
+#! <METAFILE_PARAMETER
+#!   NAME="ADVANCED_PARMS"
+#!   VALUE="SQLITE3_IN_BEGIN_SQL SQLITE3_IN_END_SQL SQLITE3_OUT_WRITER_MODE SQLITE3_OUT_ALWAYS_CREATE_FEATURE_TYPES SQLITE3_OUT_TRANSACTION_INTERVAL SQLITE3_OUT_BEGIN_SQL{0} SQLITE3_OUT_END_SQL{0}"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="ALLOW_DATASET_CONFLICT"
+#!   VALUE="YES"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="ATTRIBUTE_READING"
+#!   VALUE="DEFLINE"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="ATTRIBUTE_READING_HISTORIC"
+#!   VALUE="ALL"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="FEATURE_TYPE_DEFAULT_NAME"
+#!   VALUE="Table1"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="FEATURE_TYPE_NAME"
+#!   VALUE="Table"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="READER_DATASET_HINT"
+#!   VALUE="Select the SQLite3 Database file(s)"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="SUPPORTS_ORDERED_FEATURE_TYPE_READING"
+#!   VALUE="yes"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="SUPPORTS_SCHEMA_IN_FEATURE_TYPE_NAME"
+#!   VALUE="NO"
+#! />
+#! <METAFILE_PARAMETER
+#!   NAME="WRITER_DATASET_HINT"
+#!   VALUE="Specify a name for the SQLite3 Database file"
+#! />
+#! </DATASET>
+#! </DATASETS>
+#! <DATA_TYPES>
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_int64"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_int32"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_uint32"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_int16"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_uint16"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_boolean"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_int8"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="integer"
+#!   FME_TYPE="fme_uint8"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_buffer"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_xml"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_json"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="blob"
+#!   FME_TYPE="fme_binarybuffer"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="blob"
+#!   FME_TYPE="fme_varbinary(width)"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="blob"
+#!   FME_TYPE="fme_binary(width)"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_datetime"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_date"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="text"
+#!   FME_TYPE="fme_time"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="double"
+#!   FME_TYPE="fme_real64"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="float"
+#!   FME_TYPE="fme_real64"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="float"
+#!   FME_TYPE="fme_real32"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="varchar(width)"
+#!   FME_TYPE="fme_varchar(width)"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="varchar(width)"
+#!   FME_TYPE="fme_char(width)"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="varchar(20)"
+#!   FME_TYPE="fme_uint64"
+#!   FORMAT="SQLITE3"
+#! />
+#! <DATA_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="real(width,decimal)"
+#!   FME_TYPE="fme_decimal(width,decimal)"
+#!   FORMAT="SQLITE3"
+#! />
+#! </DATA_TYPES>
+#! <GEOM_TYPES>
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_no_geom"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_point"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_line"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_area"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_text"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_ellipse"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_arc"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_rectangle"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_rounded_rectangle"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_collection"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_raster"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_surface"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_solid"
+#!   FORMAT="SQLITE3"
+#! />
+#! <GEOM_TYPE
+#!   IS_SOURCE="true"
+#!   FORMAT_TYPE="db_none"
+#!   FME_TYPE="fme_point_cloud"
+#!   FORMAT="SQLITE3"
+#! />
+#! </GEOM_TYPES>
+#! <FEATURE_TYPES>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="abonne"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="2"
+#!   POSITION="-336 -230"
+#!   BOUNDING_RECT="-336 -230 436 65"
+#!   ORDER="500000000000002"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER="*"
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_abonne" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="nom" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="prenom" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="email" ATTR_TYPE="text,Unique" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="annee_naissance" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="code_postal" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="type_abonnement" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_inscription" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="intervention"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="3"
+#!   POSITION="-382.578125 -325"
+#!   BOUNDING_RECT="-382.578125 -325 482.578125 65"
+#!   ORDER="500000000000000"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER=""
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_intervention" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_velo" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_station" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_technicien" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="type_intervention" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_ouverture" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_cloture" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="cout_eur" ATTR_TYPE="double" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="location"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="4"
+#!   POSITION="-336 -420"
+#!   BOUNDING_RECT="-336 -420 436 65"
+#!   ORDER="500000000000000"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER=""
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_location" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_abonne" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_velo" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_station_depart" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_station_arrivee" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_heure_depart" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_heure_arrivee" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="distance_m" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="station"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="5"
+#!   POSITION="-336 -515"
+#!   BOUNDING_RECT="-336 -515 436 65"
+#!   ORDER="500000000000000"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER=""
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_station" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="nom_station" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="quartier" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="latitude" ATTR_TYPE="double" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="longitude" ATTR_TYPE="double" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="nb_bornes" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_mise_service" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="technicien"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="6"
+#!   POSITION="-353.78125 -610"
+#!   BOUNDING_RECT="-353.78125 -610 453.78125 65"
+#!   ORDER="500000000000000"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER=""
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_technicien" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="nom" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="prenom" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="specialite" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! <FEATURE_TYPE
+#!   IS_SOURCE="true"
+#!   NODE_NAME="velo"
+#!   FEATURE_TYPE_NAME=""
+#!   FEATURE_TYPE_NAME_QUALIFIER=""
+#!   IS_EDITABLE="false"
+#!   IDENTIFIER="7"
+#!   POSITION="-336 -705"
+#!   BOUNDING_RECT="-336 -705 436 65"
+#!   ORDER="500000000000000"
+#!   COLLAPSED="true"
+#!   KEYWORD="SQLITE3_1"
+#!   PARMS_EDITED="false"
+#!   ENABLED="true"
+#!   FEAT_GEOMTYPE="db_none"
+#!   HIDDEN_USER_ATTRS=""
+#!   READ_SELECT_ATTRS="true"
+#!   MERGE_FILTER=""
+#!   MERGE_FILTER_TYPE="FILTER_TYPE_GLOB"
+#!   MERGE_FILTER_CASE_SENSITIVE="true"
+#!   DYNAMIC_SCHEMA="false"
+#! >
+#!     <FEAT_GEOMETRY NAME="" TYPE="db_none" SPATIAL_TYPE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="id_velo" ATTR_TYPE="integer" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="numero_serie" ATTR_TYPE="text,Unique" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="type_velo" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <FEAT_ATTRIBUTE ATTR_NAME="date_mise_service" ATTR_TYPE="text" ATTR_HAS_PORT="true" ATTR_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_reader_table_group" PARM_VALUE=""/>
+#!     <DEFLINE_PARM PARM_NAME="sqlite3_where_clause" PARM_VALUE=""/>
+#! </FEATURE_TYPE>
+#! </FEATURE_TYPES>
+#! <FMESERVER>
+#! <READER_DATASETS>
+#! <DATASET
+#!   NAME="SQLITE3_1"
+#!   OVERRIDE="-SQLITE3_1_DATASET"
+#!   DATASET="SQLITE3_1/velos_brut.db"
+#! />
+#! </READER_DATASETS>
+#! </FMESERVER>
+#! <GLOBAL_PARAMETERS>
+#! <GLOBAL_PARAMETER
+#!   GUI_LINE="GUI MULTIFILE SourceDataset_SQLITE3 INCLUDE_WEB_BROWSER%SQLite_Database_Files(*.sqlite;*.db;*.sl3;*.gpkg)|*.sqlite;*.db;*.sl3;*.gpkg|SQLite_Database_Files(*.sqlite)|*.sqlite|SQLite_Database_Files(*.db)|*.db|SQLite_Database_Files(*.sl3)|*.sl3|SQLite_Database_Files(*.gpkg)|*.gpkg|Archive_Files(*.7z;*.7zip;*.rar;*.rvz;*.tar;*.tar.bz2;*.tar.gz;*.tgz;*.zip;*.zipx)|*.7z;*.7zip;*.rar;*.rvz;*.tar;*.tar.bz2;*.tar.gz;*.tgz;*.zip;*.zipx|Compressed_Files(*.bz2;*.gz)|*.bz2;*.gz|All_files(*)|* SQLite Database"
+#!   DEFAULT_VALUE="$(FME_MF_DIR)sources/velos_brut.db"
+#!   IS_STAND_ALONE="false"
+#! />
+#! </GLOBAL_PARAMETERS>
+#! <USER_PARAMETERS
+#!   FORM="eyJwYXJhbWV0ZXJzIjpbeyJuYW1lIjoiU291cmNlRGF0YXNldF9TUUxJVEUzIiwicHJvbXB0IjoiU1FMaXRlIERhdGFiYXNlIiwidmFsdWVUeXBlIjoic3RyaW5nIiwiZGVmYXVsdFZhbHVlIjoiJChGTUVfTUZfRElSKXNvdXJjZXMvdmVsb3NfYnJ1dC5kYiIsInR5cGUiOiJmaWxlIiwiYWNjZXNzTW9kZSI6InJlYWQiLCJpdGVtc1RvU2VsZWN0IjoiZmlsZXMiLCJzZWxlY3RNdWx0aXBsZSI6dHJ1ZSwidmFsaWRhdGVFeGlzdGVuY2UiOmZhbHNlLCJmaWx0ZXJzIjpbeyJmaWx0ZXIiOlsiKi5zcWxpdGUiLCIqLmRiIiwiKi5zbDMiLCIqLmdwa2ciXSwiZGVzY3JpcHRpb24iOiJTUUxpdGUgRGF0YWJhc2UgRmlsZXMifSx7ImZpbHRlciI6WyIqLnNxbGl0ZSJdLCJkZXNjcmlwdGlvbiI6IlNRTGl0ZSBEYXRhYmFzZSBGaWxlcyJ9LHsiZmlsdGVyIjpbIiouZGIiXSwiZGVzY3JpcHRpb24iOiJTUUxpdGUgRGF0YWJhc2UgRmlsZXMifSx7ImZpbHRlciI6WyIqLnNsMyJdLCJkZXNjcmlwdGlvbiI6IlNRTGl0ZSBEYXRhYmFzZSBGaWxlcyJ9LHsiZmlsdGVyIjpbIiouZ3BrZyJdLCJkZXNjcmlwdGlvbiI6IlNRTGl0ZSBEYXRhYmFzZSBGaWxlcyJ9LHsiZmlsdGVyIjpbIiouN3oiLCIqLjd6aXAiLCIqLnJhciIsIioucnZ6IiwiKi50YXIiLCIqLnRhci5iejIiLCIqLnRhci5neiIsIioudGd6IiwiKi56aXAiLCIqLnppcHgiXSwiZGVzY3JpcHRpb24iOiJBcmNoaXZlIEZpbGVzIn0seyJmaWx0ZXIiOlsiKi5iejIiLCIqLmd6Il0sImRlc2NyaXB0aW9uIjoiQ29tcHJlc3NlZCBGaWxlcyJ9LHsiZmlsdGVyIjpbIioiXSwiZGVzY3JpcHRpb24iOiJBbGwgZmlsZXMifV0sImluY2x1ZGVXZWJCcm93c2VyIjp0cnVlfV19"
+#! >
+#! <PARAMETER_INFO>
+#!     <INFO NAME="SourceDataset_SQLITE3" 
+#!   DEFAULT_VALUE="$(FME_MF_DIR)sources/velos_brut.db"
+#!   SCOPE="DEPENDENT"
+#!   GENERATED_GUI_LINE="true"
+#!   GUI_LINE="GUI MULTIFILE SourceDataset_SQLITE3 INCLUDE_WEB_BROWSER%SQLite_Database_Files(*.sqlite;*.db;*.sl3;*.gpkg)|*.sqlite;*.db;*.sl3;*.gpkg|SQLite_Database_Files(*.sqlite)|*.sqlite|SQLite_Database_Files(*.db)|*.db|SQLite_Database_Files(*.sl3)|*.sl3|SQLite_Database_Files(*.gpkg)|*.gpkg|Archive_Files(*.7z;*.7zip;*.rar;*.rvz;*.tar;*.tar.bz2;*.tar.gz;*.tgz;*.zip;*.zipx)|*.7z;*.7zip;*.rar;*.rvz;*.tar;*.tar.bz2;*.tar.gz;*.tgz;*.zip;*.zipx|Compressed_Files(*.bz2;*.gz)|*.bz2;*.gz|All_files(*)|* SQLite Database"
+#! />
+#! </PARAMETER_INFO>
+#! </USER_PARAMETERS>
+#! <COMMENTS>
+#! </COMMENTS>
+#! <CONSTANTS>
+#! </CONSTANTS>
+#! <BOOKMARKS>
+#! <BOOKMARK
+#!   PALETTE_COLOR="Workflow1"
+#!   STICKY="false"
+#!   IDENTIFIER="8"
+#!   NAME="Velo_brut"
+#!   DESCRIPTION=""
+#!   TOP_LEFT="-491.78263001380014 -111.99936999369996"
+#!   ORDER="500000000000003"
+#!   BOTTOM_RIGHT="243.00243002430022 -813.00813008130081"
+#!   BOUNDING_RECT="-491.78263001380014 -111.99936999369996 734.78506003810037 701.00876008760088"
+#!   COLOUR="0.32549019607843138,0.62352941176470589,0.92549019607843142,1"
+#!   CONTENTS=""
+#! >
+#! </BOOKMARK>
+#! </BOOKMARKS>
+#! <LOOPS>
+#! </LOOPS>
+#! <TRANSFORMERS>
+#! </TRANSFORMERS>
+#! <FEAT_LINKS>
+#! </FEAT_LINKS>
+#! <BREAKPOINTS>
+#! </BREAKPOINTS>
+#! <ATTR_LINKS>
+#! </ATTR_LINKS>
+#! <SUBDOCUMENTS>
+#! </SUBDOCUMENTS>
+#! <LOOKUP_TABLES>
+#! </LOOKUP_TABLES>
+#! </WORKSPACE>
+
+FME_PYTHON_VERSION 314
+ARCGIS_COMPATIBILITY ARCGIS_AUTO
+GUI IGNORE SourceDataset_SQLITE3_1,SQLITE3_IN_FME_CONNECTION_GROUP_SQLITE3_1,SQLITE3_IN_FME_GROUP_NAMED1_SQLITE3_1,SQLITE3_IN_SPATIAL_GROUP_SQLITE3_1,SQLITE3_IN_COORDINATE_SYSTEM_SQLITE3_1,SQLITE3_IN_ADVANCED_SQLITE3_1,SQLITE3_IN_BEGIN_SQL_SQLITE3_1,SQLITE3_IN_END_SQL_SQLITE3_1,SQLITE3_IN_NETWORK_AUTHENTICATION_SQLITE3_1
+# ============================================================================
+DEFAULT_MACRO SourceDataset_SQLITE3 $(FME_MF_DIR)sources/velos_brut.db
+# ============================================================================
+INCLUDE [ if {{$(SourceDataset_SQLITE3$encode)} == {}} { puts_real {Parameter 'SourceDataset_SQLITE3' must be given a value.}; exit 1; }; ]
+#! START_HEADER
+#! START_WB_HEADER
+READER_TYPE MULTI_READER
+MULTI_READER_TYPE{0} SQLITE3
+MULTI_READER_KEYWORD{0} SQLITE3_1
+MULTI_READER_GEN_DIRECTIVES{0} _MERGE_SCHEMAS,YES,TABLELIST,,SUPPORT_INTERNATIONALIZATION,YES,COORDINATE_SYSTEM,,QUERY_FEATURE_TYPES_FOR_MERGE_FILTERS,Yes,ADVANCED,,BEGIN_SQL,,SQLITE3_EXPOSE_FORMAT_ATTRS,,SPATIAL_GROUP,,END_SQL,,EXPOSE_ATTRS_GROUP,,CREATE_FEATURE_TABLES_FROM_DATA,No
+WRITER_TYPE MULTI_WRITER
+WRITER_KEYWORD MULTI_DEST
+MULTI_DEST_DATASET null
+#! END_WB_HEADER
+#! START_WB_HEADER
+MACRO WB_KEYWORD "SQLITE3_1"
+#! END_WB_HEADER
+#! START_SOURCE_HEADER SQLITE3 SQLITE3_1
+# ============================================================================
+# First get the dataset for the database.
+# The dataset this mapping file was generated from was:
+#! END_SOURCE_HEADER
+#! START_WB_HEADER
+DEFAULT_MACRO SourceDataset
+INCLUDE [ if {{$(SourceDataset)} != ""} {                        \
+ puts {DEFAULT_MACRO SourceDataset_SQLITE3_1 $(SourceDataset)}     \
+ } ]
+#! END_WB_HEADER
+#! START_SOURCE_HEADER SQLITE3 SQLITE3_1
+DEFAULT_MACRO SourceDataset_SQLITE3_1 $(SourceDataset_SQLITE3)
+GUI MULTIFILE SourceDataset_SQLITE3_1 SQLite_Database_Files(*.sqlite;*.db;*.sl3;*.gpkg)|*.sqlite;*.db;*.sl3;*.gpkg|SQLite_Database_Files(*.sqlite)|*.sqlite|SQLite_Database_Files(*.db)|*.db|SQLite_Database_Files(*.sl3)|*.sl3|SQLite_Database_Files(*.gpkg)|*.gpkg|All_files(*)|* SQLite Database
+DEFAULT_MACRO SQLITE3_IN_QUERY_FEATURE_TYPES_FOR_MERGE_FILTERS_SQLITE3_1 Yes
+SQLITE3_1_QUERY_FEATURE_TYPES_FOR_MERGE_FILTERS "$(SQLITE3_IN_QUERY_FEATURE_TYPES_FOR_MERGE_FILTERS_SQLITE3_1)"
+DEFAULT_MACRO SQLITE3_IN_FME_CONNECTION_GROUP_SQLITE3_1 
+GUI OPTIONAL DISCLOSUREGROUP SQLITE3_IN_FME_CONNECTION_GROUP_SQLITE3_1 SQLITE3_IN_NAMED_CONNECTION Database Connection
+DEFAULT_MACRO SQLITE3_IN_FME_GROUP_NAMED1_SQLITE3_1 
+GUI OPTIONAL DISCLOSUREGROUP SQLITE3_IN_FME_GROUP_NAMED1_SQLITE3_1 SQLITE3_IN_TABLELIST%SQLITE3_IN_WHERE_CLAUSE Constraints
+DEFAULT_MACRO SQLITE3_IN_EXPOSE_ATTRS_GROUP_SQLITE3_1 
+SQLITE3_1_EXPOSE_ATTRS_GROUP "$(SQLITE3_IN_EXPOSE_ATTRS_GROUP_SQLITE3_1)"
+# Compatibility case to support reading old workspaces with raw byte if unicode
+DEFAULT_MACRO SQLITE3_IN_SUPPORT_INTERNATIONALIZATION_SQLITE3_1 YES
+SQLITE3_1_SUPPORT_INTERNATIONALIZATION "$(SQLITE3_IN_SUPPORT_INTERNATIONALIZATION_SQLITE3_1)"
+DEFAULT_MACRO SQLITE3_IN_SPATIAL_GROUP_SQLITE3_1 
+GUI OPTIONAL DISCLOSUREGROUP SQLITE3_IN_SPATIAL_GROUP_SQLITE3_1 SQLITE3_IN_COORDINATE_SYSTEM_SQLITE3_1 Spatial
+DEFAULT_MACRO SQLITE3_IN_COORDINATE_SYSTEM_SQLITE3_1 
+SQLITE3_1_COORDINATE_SYSTEM "$(SQLITE3_IN_COORDINATE_SYSTEM_SQLITE3_1)"
+GUI OPTIONAL COORDSYS SQLITE3_IN_COORDINATE_SYSTEM_SQLITE3_1 Coordinate System:
+DEFAULT_MACRO SQLITE3_IN_ADVANCED_SQLITE3_1 
+GUI OPTIONAL DISCLOSUREGROUP SQLITE3_IN_ADVANCED_SQLITE3_1 SQLITE3_IN_BEGIN_SQL_SQLITE3_1%SQLITE3_IN_END_SQL_SQLITE3_1 Advanced
+DEFAULT_MACRO SQLITE3_IN_BEGIN_SQL_SQLITE3_1 
+SQLITE3_1_BEGIN_SQL "$(SQLITE3_IN_BEGIN_SQL_SQLITE3_1)"
+GUI OPTIONAL TEXT_EDIT_SQL_CFG SQLITE3_IN_BEGIN_SQL_SQLITE3_1 MODE,SQL;FORMAT,SQLITE3 SQL To Run Before Read
+DEFAULT_MACRO SQLITE3_IN_END_SQL_SQLITE3_1 
+SQLITE3_1_END_SQL "$(SQLITE3_IN_END_SQL_SQLITE3_1)"
+GUI OPTIONAL TEXT_EDIT_SQL_CFG SQLITE3_IN_END_SQL_SQLITE3_1 MODE,SQL;FORMAT,SQLITE3 SQL To Run After Read
+DEFAULT_MACRO SQLITE3_IN_CREATE_FEATURE_TABLES_FROM_DATA_SQLITE3_1 No
+SQLITE3_1_CREATE_FEATURE_TABLES_FROM_DATA "$(SQLITE3_IN_CREATE_FEATURE_TABLES_FROM_DATA_SQLITE3_1)"
+# ===========================================================================
+DEFAULT_MACRO SQLITE3_IN_NETWORK_AUTHENTICATION_SQLITE3_1 
+SQLITE3_1_NETWORK_AUTHENTICATION "$(SQLITE3_IN_NETWORK_AUTHENTICATION_SQLITE3_1)"
+GUI OPTIONAL AUTHENTICATOR SQLITE3_IN_NETWORK_AUTHENTICATION_SQLITE3_1 CONTAINER%GROUP%CONTAINER_TITLE%"Network Authentication"%PROMPT_TYPE%NETWORK Network Authentication
+# ============================================================================
+DEFAULT_MACRO SQLITE3_IN_ATTRIBUTE_READING_SQLITE3_1 DEFLINE
+SQLITE3_1_ATTRIBUTE_READING "$(SQLITE3_IN_ATTRIBUTE_READING_SQLITE3_1)"
+# ============================================================================
+SQLITE3_1_GENERATE_FME_BUILD_NUM 26589
+SQLITE3_1_DATASET "$(SourceDataset_SQLITE3_1)"
+#! END_SOURCE_HEADER
+#! START_WB_HEADER
+#! END_WB_HEADER
+#! END_HEADER
+
+LOG_FILENAME "$(FME_MF_DIR)$(WORKSPACE_NAME).log"
+LOG_APPEND NO
+LOG_MAX_FEATURES 200
+LOG_MAX_RECORDED_FEATURES 200
+FME_REPROJECTION_ENGINE FME
+FME_IMPLICIT_CSMAP_REPROJECTION_MODE Auto
+FME_GEOMETRY_HANDLING Enhanced
+FME_STROKE_MAX_DEVIATION 0
+FME_NAMES_ENCODING UTF-8
+FME_BULK_MODE_THRESHOLD 2000
+LAST_SAVE_BUILD "FME 2026.3.0.0 (20260901 - Build 26589 - macosx-aarch64)"
+DEFAULT_MACRO DATASET_KEYWORD_SQLITE3_1 SQLITE3_1
+# -------------------------------------------------------------------------
+
+SQLITE3_1_READER_META_ATTRIBUTES fme_feature_type
+
+# -------------------------------------------------------------------------
+
+MULTI_READER_CONTINUE_ON_READER_FAILURE No
+
+# -------------------------------------------------------------------------
+
+MACRO FME_VIEWER_APP fmedatainspector
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * RoutingFactory   FACTORY_NAME "Router and Unexpected Input Remover"   COMMAND_PARM_EVALUATION SINGLE_PASS   MULTI_READER_KEYWORD $(DATASET_KEYWORD_SQLITE3_1)   INPUT FEATURE_TYPE *    ROUTE SQLITE3 SQLITE3_1::technicien multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::technicien ALIAS_GEOMETRY    ROUTE SQLITE3 SQLITE3_1::station multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::station ALIAS_GEOMETRY    ROUTE SQLITE3 SQLITE3_1::velo multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::velo ALIAS_GEOMETRY    ROUTE SQLITE3 SQLITE3_1::abonne multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::abonne ALIAS_GEOMETRY    ROUTE SQLITE3 SQLITE3_1::location multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::location ALIAS_GEOMETRY    ROUTE SQLITE3 SQLITE3_1::intervention multi_reader_keyword,$(DATASET_KEYWORD_SQLITE3_1) TO FME_GENERIC ::intervention ALIAS_GEOMETRY    MERGE_INPUT Yes   OUTPUT ROUTED FEATURE_TYPE *
+SQLITE3_1_MERGE_DEF SQLITE3_1::technicien EXACT technicien DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_technicien,integer,nom,text,prenom,text,specialite,text
+SQLITE3_1_MERGE_DEF SQLITE3_1::station EXACT station DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_station,integer,nom_station,text,quartier,text,latitude,double,longitude,double,nb_bornes,integer,date_mise_service,text
+SQLITE3_1_MERGE_DEF SQLITE3_1::velo EXACT velo DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_velo,integer,numero_serie,text<comma>Unique,type_velo,text,date_mise_service,text
+SQLITE3_1_MERGE_DEF SQLITE3_1::abonne EXACT abonne DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_abonne,integer,nom,text,prenom,text,email,text<comma>Unique,annee_naissance,integer,code_postal,text,type_abonnement,text,date_inscription,text
+SQLITE3_1_MERGE_DEF SQLITE3_1::location EXACT location DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_location,integer,id_abonne,integer,id_velo,integer,id_station_depart,integer,id_station_arrivee,integer,date_heure_depart,text,date_heure_arrivee,text,distance_m,integer
+SQLITE3_1_MERGE_DEF SQLITE3_1::intervention EXACT intervention DEFLINE sqlite3_sql_statement,,sqlite3_where_clause,,fme_attribute_reading,defined,id_intervention,integer,id_velo,integer,id_station,integer,id_technicien,integer,type_intervention,text,date_ouverture,text,date_cloture,text,cout_eur,double
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "abonne_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE abonne
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "intervention_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE intervention
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "location_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE location
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "station_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE station
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "technicien_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE technicien
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory    FACTORY_NAME "velo_SQLITE3_1 Splitter"    INPUT FEATURE_TYPE velo
+DEFAULT_MACRO WB_CURRENT_CONTEXT
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * RoutingFactory FACTORY_NAME "Destination Feature Type Routing Correlator"   COMMAND_PARM_EVALUATION SINGLE_PASS   INPUT FEATURE_TYPE *   FEATURE_TYPE_ATTRIBUTE __wb_out_feat_type__   OUTPUT ROUTED FEATURE_TYPE *    OUTPUT NOT_ROUTED FEATURE_TYPE __nuke_me__ @Tcl2("FME_StatMessage 818059 [FME_GetAttribute fme_template_feature_type] 818060 818061 fme_warn")
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory   FACTORY_NAME "Final Output Nuker"   INPUT FEATURE_TYPE __nuke_me__
+
